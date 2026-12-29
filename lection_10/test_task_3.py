@@ -17,7 +17,16 @@ def all_division(*arg1):
     ((-10, 2), -5.0),
     pytest.param((-24, -2, -3), -4.0, marks=pytest.mark.skip(reason='skip')),
 ])
+
 def test_all_division(arg1, expected):
     assert all_division(*arg1) == expected
+
+@pytest.mark.parametrize("arg1", [
+    (10, 0),
+    (10, 2, 0),
+])
+def test_division_by_zero(arg1):
+    with pytest.raises(ZeroDivisionError):
+        all_division(*arg1)
 
 

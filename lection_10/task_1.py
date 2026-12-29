@@ -15,8 +15,8 @@
 
 import random
 def generate_random_name():
-    letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    for i in range(count):
+    letters = "abcdefghijklmnopqrstuvwxyz"
+    for i in range(100):
         len1 = random.randint(1, 15)
         word1 = ''.join(random.choice(letters) for i in range(len1))
 
